@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Waffle Co. | Shankar Road, New Delhi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FFF8EE;
+      --warm-white: #FFFDF8;
+      --caramel: #C8722A;
+      --dark-caramel: #9E5419;
+      --chocolate: #3B1F0E;
+      --soft-brown: #6B3E20;
+      --gold: #E8A030;
+      --light-tan: #F5E8D3;
+      --tan: #EDD5B0;
+      --text-main: #2A1506;
+      --text-muted: #7A5535;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--warm-white);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(255,248,238,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--tan);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--chocolate);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--caramel); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.875rem; font-weight: 500;
+      color: var(--soft-brown); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--caramel); }
+    .nav-cta {
+      background: var(--caramel); color: #fff;
+      border: none; border-radius: 100px;
+      padding: 0.5rem 1.25rem; font-size: 0.875rem; font-weight: 500;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--dark-caramel); transform: scale(1.03); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 22px; height: 2px; background: var(--chocolate); border-radius: 2px; transition: 0.3s; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--cream);
+      position: relative; overflow: hidden;
+      padding: 100px 2rem 60px;
+      text-align: center;
+    }
+    .hero-bg-circle {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,114,42,0.12) 0%, transparent 70%);
+    }
+    .hero-bg-circle.c1 { width: 600px; height: 600px; top: -100px; right: -100px; }
+    .hero-bg-circle.c2 { width: 400px; height: 400px; bottom: -80px; left: -80px; }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--light-tan); color: var(--caramel);
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.35rem 1rem; border-radius: 100px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.05; color: var(--chocolate);
+      margin-bottom: 1rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero h1 em { color: var(--caramel); font-style: italic; }
+    .hero p {
+      font-size: 1.05rem; color: var(--text-muted); max-width: 500px;
+      margin: 0 auto 2rem; line-height: 1.7;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-buttons {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--caramel); color: #fff;
+      padding: 0.85rem 2rem; border-radius: 100px;
+      font-size: 0.95rem; font-weight: 500;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--dark-caramel); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--caramel);
+      border: 1.5px solid var(--caramel);
+      padding: 0.85rem 2rem; border-radius: 100px;
+      font-size: 0.95rem; font-weight: 500;
+      text-decoration: none; cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn-outline:hover { background: var(--caramel); color: #fff; transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+      margin-top: 3.5rem;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--caramel);
+      display: block;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.04em; }
+
+    .waffle-graphic {
+      font-size: 6rem;
+      display: block; margin: 2rem auto 0;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* SECTION COMMON */
+    section { padding: 80px 2rem; }
+    .section-tag {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--caramel);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--chocolate); line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--text-muted); font-size: 1rem; line-height: 1.7;
+      max-width: 540px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* ABOUT */
+    #about { background: var(--warm-white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .about-visual {
+      background: var(--light-tan);
+      border-radius: 24px;
+      aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; position: relative; overflow: hidden;
+    }
+    .about-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(200,114,42,0.15), transparent 60%);
+    }
+    .about-badges {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem;
+    }
+    .badge {
+      background: var(--light-tan); color: var(--soft-brown);
+      font-size: 0.8rem; font-weight: 500;
+      padding: 0.35rem 0.85rem; border-radius: 100px;
+    }
+
+    /* MENU */
+    #menu { background: var(--cream); }
+    .menu-header { text-align: center; margin-bottom: 3rem; }
+    .menu-header .section-sub { margin: 0 auto; }
+    .menu-tabs {
+      display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .tab-btn {
+      background: transparent; color: var(--soft-brown);
+      border: 1.5px solid var(--tan);
+      padding: 0.5rem 1.25rem; border-radius: 100px;
+      font-size: 0.875rem; font-weight: 500; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--caramel); color: #fff; border-color: var(--caramel);
+    }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .menu-card {
+      background: var(--warm-white);
+      border: 1px solid var(--tan);
+      border-radius: 18px; padding: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(59,31,14,0.1); }
+    .menu-emoji { font-size: 2.2rem; margin-bottom: 0.75rem; display: block; }
+    .menu-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; color: var(--chocolate); margin-bottom: 0.35rem;
+    }
+    .menu-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.75rem; }
+    .menu-price {
+      font-size: 0.95rem; font-weight: 500; color: var(--caramel);
+    }
+    .menu-category { display: none; }
+    .menu-category.active { display: block; }
+
+    /* GALLERY / VIBE */
+    #vibe { background: var(--chocolate); padding: 80px 2rem; }
+    #vibe .section-tag { color: var(--gold); }
+    #vibe .section-title { color: #fff; }
+    #vibe .section-sub { color: rgba(255,255,255,0.6); }
+    .vibe-header { text-align: center; margin-bottom: 3rem; }
+    .vibe-header .section-sub { margin: 0 auto; }
+    .vibe-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 200px 200px;
+      gap: 1rem; max-width: 900px; margin: 0 auto;
+    }
+    .vibe-card {
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      transition: transform 0.2s;
+    }
+    .vibe-card:hover { transform: scale(1.02); }
+    .vibe-card:nth-child(1) { grid-row: 1 / 3; background: #5C3018; font-size: 4.5rem; }
+    .vibe-card:nth-child(2) { background: #4A2610; }
+    .vibe-card:nth-child(3) { background: var(--caramel); }
+    .vibe-card:nth-child(4) { background: #3B2010; }
+    .vibe-card:nth-child(5) { background: #6B3E20; }
+
+    /* TESTIMONIALS */
+    #reviews { background: var(--warm-white); }
+    .reviews-header { text-align: center; margin-bottom: 3rem; }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .review-card {
+      background: var(--cream); border: 1px solid var(--tan);
+      border-radius: 18px; padding: 1.5rem;
+    }
+    .review-stars { color: var(--gold); font-size: 1rem; margin-bottom: 0.75rem; }
+    .review-text {
+      font-size: 0.9rem; color: var(--soft-brown);
+      line-height: 1.65; margin-bottom: 1rem; font-style: italic;
+    }
+    .review-author { font-size: 0.85rem; font-weight: 500; color: var(--chocolate); }
+    .review-platform { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* LOCATION */
+    #location { background: var(--cream); }
+    .location-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .location-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--chocolate); margin-bottom: 1.5rem;
+    }
+    .info-row {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.25rem;
+    }
+    .info-icon {
+      font-size: 1.2rem; flex-shrink: 0; margin-top: 2px;
+    }
+    .info-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .info-value { font-size: 0.95rem; color: var(--chocolate); margin-top: 2px; line-height: 1.5; }
+    .map-placeholder {
+      background: var(--light-tan);
+      border-radius: 18px; overflow: hidden;
+      height: 320px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .map-placeholder iframe {
+      width: 100%; height: 100%; border: none; border-radius: 18px;
+    }
+
+    /* CONTACT */
+    #contact { background: var(--warm-white); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .contact-form input, .contact-form textarea, .contact-form select {
+      background: var(--cream); border: 1.5px solid var(--tan);
+      border-radius: 10px; padding: 0.75rem 1rem;
+      font-size: 0.9rem; color: var(--chocolate);
+      font-family: 'DM Sans', sans-serif;
+      outline: none; transition: border-color 0.2s;
+      width: 100%;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      border-color: var(--caramel);
+    }
+    .contact-form textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      background: var(--caramel); color: #fff;
+      border: none; border-radius: 100px;
+      padding: 0.85rem 2rem; font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; transition: background 0.2s;
+      align-self: flex-start;
+    }
+    .form-submit:hover { background: var(--dark-caramel); }
+
+    /* FOOTER */
+    footer {
+      background: var(--chocolate); color: rgba(255,255,255,0.7);
+      padding: 3rem 2rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; gap: 3rem; flex-wrap: wrap; justify-content: space-between;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .footer-brand .nav-logo { font-size: 1.4rem; color: #fff; }
+    .footer-brand .nav-logo span { color: var(--gold); }
+    .footer-brand p { font-size: 0.85rem; margin-top: 0.75rem; max-width: 220px; line-height: 1.65; }
+    .footer-col h4 {
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4); margin-bottom: 1rem;
+    }
+    .footer-col a {
+      display: block; color: rgba(255,255,255,0.7);
+      font-size: 0.9rem; text-decoration: none; margin-bottom: 0.6rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1100px; margin: 1.5rem auto 0;
+      font-size: 0.8rem; text-align: center;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 64px; left: 0; right: 0;
+        background: var(--cream);
+        padding: 1.5rem; gap: 1rem;
+        border-bottom: 1px solid var(--tan);
+      }
+      .about-grid, .location-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .vibe-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .vibe-card:nth-child(1) { grid-row: auto; grid-column: span 2; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">The Waffle <span>Co.</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Find Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:+919911000373" class="nav-cta">📞 Call Us</a>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div>
+    <div class="hero-tag">📍 Shankar Road, Old Rajinder Nagar, New Delhi</div>
+    <h1>Delhi's Most <em>Beloved</em><br>Waffle Café</h1>
+    <p>Freshly baked waffles, thick shakes & pancakes — made with love and served warm, right here on Shankar Road.</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn-primary">View Our Menu</a>
+      <a href="#location" class="btn-outline">Find the Store</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">150+</span><span class="stat-label">Stores Across India</span></div>
+      <div class="stat"><span class="stat-num">4.2★</span><span class="stat-label">Customer Rating</span></div>
+      <div class="stat"><span class="stat-num">2017</span><span class="stat-label">Since</span></div>
+    </div>
+    <span class="waffle-graphic">🧇</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">🧇</div>
+      <div class="reveal">
+        <p class="section-tag">Our Story</p>
+        <h2 class="section-title">Feel the Warmth of a Freshly Baked Waffle</h2>
+        <p class="section-sub">Started in 2017 by the founders of the iconic Giani's, The Waffle Co. has grown into one of Delhi's most loved dessert brands — with 150+ stores across India and beyond.</p>
+        <div class="about-badges">
+          <span class="badge">🧇 Waffles</span>
+          <span class="badge">🥤 Thick Shakes</span>
+          <span class="badge">🥞 Pancakes</span>
+          <span class="badge">🍫 Crepes</span>
+          <span class="badge">✨ Freshly Made</span>
+          <span class="badge">🛵 Online Orders</span>
+        </div>
+        <br>
+        <p class="section-sub" style="font-size:0.9rem;">Our Shankar Road outlet is located at 35/4, Old Rajinder Nagar, New Delhi – 110060. Cozy seating for 10–12 guests, contemporary interiors and excellent hygiene.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-header reveal">
+      <p class="section-tag">What We Serve</p>
+      <h2 class="section-title">Our Menu</h2>
+      <p class="section-sub">Every item is freshly prepared in-store. No hidden kitchens, no shortcuts.</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="tab-btn active" onclick="filterMenu('waffles', this)">🧇 Waffles</button>
+      <button class="tab-btn" onclick="filterMenu('shakes', this)">🥤 Shakes</button>
+      <button class="tab-btn" onclick="filterMenu('pancakes', this)">🥞 Pancakes</button>
+      <button class="tab-btn" onclick="filterMenu('crepes', this)">🫓 Crepes</button>
+    </div>
+    <div class="menu-grid reveal" id="menuGrid">
+
+      <!-- Waffles -->
+      <div class="menu-card" data-cat="waffles">
+        <span class="menu-emoji">🧇</span>
+        <p class="menu-name">Classic Butter Waffle</p>
+        <p class="menu-desc">Crispy outside, fluffy inside. Golden Belgian-style waffle with whipped butter and maple syrup.</p>
+        <p class="menu-price">₹149 – ₹199</p>
+      </div>
+      <div class="menu-card" data-cat="waffles">
+        <span class="menu-emoji">🍫</span>
+        <p class="menu-name">Choco Chip Waffle</p>
+        <p class="menu-desc">Our bestseller — loaded with rich chocolate chips and drizzled with dark chocolate sauce.</p>
+        <p class="menu-price">₹179 – ₹229</p>
+      </div>
+      <div class="menu-card" data-cat="waffles">
+        <span class="menu-emoji">🍓</span>
+        <p class="menu-name">Red Velvet Waffle</p>
+        <p class="menu-desc">Deep red velvet batter topped with cream cheese frosting and fresh berry compote.</p>
+        <p class="menu-price">₹199 – ₹249</p>
+      </div>
+      <div class="menu-card" data-cat="waffles">
+        <span class="menu-emoji">🍦</span>
+        <p class="menu-name">Waffle + Ice Cream</p>
+        <p class="menu-desc">A warm waffle served with 2 scoops of your choice of ice cream. The ultimate combo.</p>
+        <p class="menu-price">₹229 – ₹279</p>
+      </div>
+      <div class="menu-card" data-cat="waffles">
+        <span class="menu-emoji">🥜</span>
+        <p class="menu-name">Nutella Waffle</p>
+        <p class="menu-desc">Generously spread with Nutella and topped with roasted hazelnuts and banana slices.</p>
+        <p class="menu-price">₹199 – ₹249</p>
+      </div>
+      <div class="menu-card" data-cat="waffles">
+        <span class="menu-emoji">🍎</span>
+        <p class="menu-name">Rocky Road Waffle</p>
+        <p class="menu-desc">A wild mix of chocolate, marshmallow and nuts pressed into every warm, crispy bite.</p>
+        <p class="menu-price">₹199 – ₹249</p>
+      </div>
+
+      <!-- Shakes -->
+      <div class="menu-card" data-cat="shakes" style="display:none">
+        <span class="menu-emoji">🥤</span>
+        <p class="menu-name">Classic Chocolate Shake</p>
+        <p class="menu-desc">Rich, thick, and ultra-creamy chocolate shake blended with premium cocoa and milk.</p>
+        <p class="menu-price">₹149 – ₹179</p>
+      </div>
+      <div class="menu-card" data-cat="shakes" style="display:none">
+        <span class="menu-emoji">🍓</span>
+        <p class="menu-name">Strawberry Thick Shake</p>
+        <p class="menu-desc">Fresh strawberry blended into a luscious thick shake topped with whipped cream.</p>
+        <p class="menu-price">₹149 – ₹179</p>
+      </div>
+      <div class="menu-card" data-cat="shakes" style="display:none">
+        <span class="menu-emoji">🍌</span>
+        <p class="menu-name">Banana Caramel Shake</p>
+        <p class="menu-desc">Ripe bananas blended with caramel sauce and cold milk into a smooth thick shake.</p>
+        <p class="menu-price">₹149 – ₹179</p>
+      </div>
+      <div class="menu-card" data-cat="shakes" style="display:none">
+        <span class="menu-emoji">🍪</span>
+        <p class="menu-name">Oreo Shake</p>
+        <p class="menu-desc">Crushed Oreo cookies blended into a thick, frothy, indulgent milkshake.</p>
+        <p class="menu-price">₹159 – ₹189</p>
+      </div>
+
+      <!-- Pancakes -->
+      <div class="menu-card" data-cat="pancakes" style="display:none">
+        <span class="menu-emoji">🥞</span>
+        <p class="menu-name">Butter Pancake Stack</p>
+        <p class="menu-desc">Fluffy stack of 3 pancakes with whipped butter, maple syrup and powdered sugar.</p>
+        <p class="menu-price">₹149 – ₹179</p>
+      </div>
+      <div class="menu-card" data-cat="pancakes" style="display:none">
+        <span class="menu-emoji">🍫</span>
+        <p class="menu-name">Chocolate Pancakes</p>
+        <p class="menu-desc">Double chocolate pancake stack drizzled with warm fudge sauce.</p>
+        <p class="menu-price">₹169 – ₹199</p>
+      </div>
+      <div class="menu-card" data-cat="pancakes" style="display:none">
+        <span class="menu-emoji">🍋</span>
+        <p class="menu-name">Lemon Zest Pancakes</p>
+        <p class="menu-desc">Light and fluffy with a citrus twist, topped with lemon curd and powdered sugar.</p>
+        <p class="menu-price">₹159 – ₹189</p>
+      </div>
+
+      <!-- Crepes -->
+      <div class="menu-card" data-cat="crepes" style="display:none">
+        <span class="menu-emoji">🫓</span>
+        <p class="menu-name">Nutella Crepe</p>
+        <p class="menu-desc">Paper-thin crepe folded with Nutella, sliced bananas, and a dusting of icing sugar.</p>
+        <p class="menu-price">₹149 – ₹169</p>
+      </div>
+      <div class="menu-card" data-cat="crepes" style="display:none">
+        <span class="menu-emoji">🍓</span>
+        <p class="menu-name">Strawberry Crepe</p>
+        <p class="menu-desc">Fresh strawberries and whipped cream folded into a delicate golden crepe.</p>
+        <p class="menu-price">₹149 – ₹169</p>
+      </div>
+      <div class="menu-card" data-cat="crepes" style="display:none">
+        <span class="menu-emoji">🍦</span>
+        <p class="menu-name">Ice Cream Crepe</p>
+        <p class="menu-desc">Warm crepe stuffed with a scoop of vanilla ice cream and drizzled with chocolate.</p>
+        <p class="menu-price">₹169 – ₹199</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VIBE -->
+<section id="vibe">
+  <div class="container">
+    <div class="vibe-header reveal">
+      <p class="section-tag">The Atmosphere</p>
+      <h2 class="section-title">A Cozy Corner in the City</h2>
+      <p class="section-sub">Contemporary design, warm lighting, and the irresistible smell of freshly baked waffles.</p>
+    </div>
+    <div class="vibe-grid reveal" style="margin-top:2.5rem">
+      <div class="vibe-card">🧇</div>
+      <div class="vibe-card">🍫</div>
+      <div class="vibe-card">🥤</div>
+      <div class="vibe-card">✨</div>
+      <div class="vibe-card">🥞</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="reviews-header reveal">
+      <p class="section-tag">What People Say</p>
+      <h2 class="section-title">Customer Reviews</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The waffles here are absolutely divine. Crispy outside, soft inside — and the chocolate sauce is just perfect. My go-to dessert spot near Rajinder Nagar."</p>
+        <p class="review-author">Priya S.</p>
+        <p class="review-platform">Google Reviews</p>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Tried the Red Velvet waffle with vanilla ice cream. A yummy mix of sugar, chocolate and ice cream — we couldn't get enough of that crispy, soft texture."</p>
+        <p class="review-author">Rahul M.</p>
+        <p class="review-platform">Tripadvisor</p>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">"Great place for a quick dessert. The thick shakes are super filling and the staff is very friendly. Prices are reasonable for the quality you get."</p>
+        <p class="review-author">Anjali K.</p>
+        <p class="review-platform">Zomato</p>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Love the cozy ambience and hygiene of this place. The Choco Chip waffle is a must try! Will definitely be coming back with friends."</p>
+        <p class="review-author">Vikram T.</p>
+        <p class="review-platform">Justdial · 4.2/5 from 1,400+ reviews</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="container">
+    <div class="location-grid">
+      <div class="reveal">
+        <p class="section-tag">Find Us</p>
+        <h2 class="section-title">Visit Our Shankar Road Store</h2>
+        <br>
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div>
+            <p class="info-label">Address</p>
+            <p class="info-value">35/4, Old Rajinder Nagar<br>Shankar Road, New Delhi – 110060</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <div>
+            <p class="info-label">Phone</p>
+            <p class="info-value"><a href="tel:+919911000373" style="color:var(--caramel);text-decoration:none;">+91 99110 00373</a></p>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🕐</div>
+          <div>
+            <p class="info-label">Hours</p>
+            <p class="info-value">Mon – Sun: 12:00 PM – 11:00 PM</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🛵</div>
+          <div>
+            <p class="info-label">Order Online</p>
+            <p class="info-value">Available on Zomato &amp; Swiggy</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🚇</div>
+          <div>
+            <p class="info-label">Nearest Metro</p>
+            <p class="info-value">Rajinder Nagar Metro Station (Green Line)</p>
+          </div>
+        </div>
+      </div>
+      <div class="map-placeholder reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.9027196116!2d77.17627!3d28.64457!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d03c6e14b6c4f%3A0xa1!2sOld+Rajinder+Nagar%2C+New+Delhi!5e0!3m2!1sen!2sin!4v1"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="section-tag">Get in Touch</p>
+        <h2 class="section-title">We'd Love to Hear from You</h2>
+        <p class="section-sub">Have a question, catering inquiry, or feedback? Drop us a message and we'll get back to you.</p>
+        <br>
+        <div class="info-row">
+          <div class="info-icon">🎂</div>
+          <div>
+            <p class="info-label">Catering & Events</p>
+            <p class="info-value">We cater for birthdays, corporate events, and celebrations. Ask us for a quote!</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🏪</div>
+          <div>
+            <p class="info-label">Franchise Enquiry</p>
+            <p class="info-value">Interested in opening your own Waffle Co.? <a href="https://api.whatsapp.com/send?phone=919911000373&text=Hello%2C%20I%20wanted%20information%20regarding%20The%20Waffle%20co.%20Franchise" style="color:var(--caramel)">Chat on WhatsApp →</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <input type="text" placeholder="Your Name" required />
+            <input type="tel" placeholder="Phone Number" />
+          </div>
+          <input type="email" placeholder="Email Address" />
+          <select>
+            <option value="" disabled selected>Type of Inquiry</option>
+            <option>General Feedback</option>
+            <option>Catering / Event</option>
+            <option>Franchise Enquiry</option>
+            <option>Other</option>
+          </select>
+          <textarea placeholder="Your Message"></textarea>
+          <button type="submit" class="form-submit">Send Message →</button>
+          <p id="form-success" style="display:none;color:var(--caramel);font-size:0.9rem;">✓ Message sent! We'll be in touch soon.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo">The Waffle <span>Co.</span></div>
+      <p>One of Delhi's most loved dessert brands. Freshly baked waffles, thick shakes & pancakes since 2017.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <a href="#about">About Us</a>
+      <a href="#menu">Our Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#location">Find Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Order Online</h4>
+      <a href="#">Zomato</a>
+      <a href="#">Swiggy</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:+919911000373">+91 99110 00373</a>
+      <a href="#">35/4 Old Rajinder Nagar</a>
+      <a href="#">Shankar Road, New Delhi</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 The Waffle Co. — Shankar Road, New Delhi. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-card').forEach(card => {
+      card.style.display = card.dataset.cat === cat ? 'block' : 'none';
+    });
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-success').style.display = 'block';
+    e.target.reset();
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
